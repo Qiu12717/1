@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="25 本中医古籍全离线阅读、全文检索与六经辨证学习参考。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="中医研读">
+  <title>中医研读 · 全离线古籍</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-books" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.2-6 4.2 12 2.2-6H21"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.94 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.57 15 1.7 1.7 0 0 0 3 14H3v-4h.08A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.88L4.2 7l2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.57 1.7 1.7 0 0 0 10 3V3h4v.08a1.7 1.7 0 0 0 1.06 1.52 1.7 1.7 0 0 0 1.88-.34L17 4.2 19.8 7l-.06.06a1.7 1.7 0 0 0-.34 1.88A1.7 1.7 0 0 0 21 10h.08v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+  </svg>
+
+  <header class="app-header" id="app-header">
+    <div class="header-inner">
+      <button class="icon-button reader-back hidden" id="reader-back" aria-label="返回书架"><svg><use href="#i-back"/></svg></button>
+      <div class="brand" id="brand">
+        <span class="brand-seal">医</span>
+        <span><strong>中医研读</strong><small>二十五部典籍 · 六经参悟</small></span>
+      </div>
+      <div class="reader-heading hidden" id="reader-heading"><strong id="reader-title"></strong><small id="reader-progress"></small></div>
+      <button class="icon-button" id="settings-button" aria-label="设置"><svg><use href="#i-settings"/></svg></button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <section class="loading-view"><span class="loading-mark">医</span><p>正在展开书卷…</p></section>
+  </main>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="主导航">
+    <a href="#/library" data-route="library"><svg><use href="#i-books"/></svg><span>书架</span></a>
+    <a href="#/search" data-route="search"><svg><use href="#i-search"/></svg><span>检索</span></a>
+    <a href="#/diagnosis" data-route="diagnosis"><svg><use href="#i-pulse"/></svg><span>辨证</span></a>
+    <a href="#/bookmarks" data-route="bookmarks"><svg><use href="#i-bookmark"/></svg><span>书签</span></a>
+  </nav>
+
+  <dialog id="settings-dialog" class="sheet-dialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-title"><h2>阅读与离线设置</h2><button class="icon-button" value="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+      <div id="settings-content"></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    (function () {
+      var messages = [];
+      function report(title, detail) {
+        var app = document.getElementById('app');
+        if (!app) return;
+        app.innerHTML = '<section class="loading-view" style="align-items:flex-start;text-align:left">' +
+          '<p style="font-weight:700;margin-bottom:8px">' + title + '</p>' +
+          '<p style="font-size:13px;line-height:1.7;word-break:break-all">' + detail + '</p></section>';
+      }
+      window.addEventListener('error', function (event) {
+        messages.push((event.message || '脚本错误') + (event.filename ? ' @ ' + event.filename : ''));
+      });
+      window.addEventListener('unhandledrejection', function (event) {
+        messages.push('Promise: ' + ((event.reason && event.reason.message) || String(event.reason)));
+      });
+      window.setTimeout(function () {
+        var app = document.getElementById('app');
+        if (app && app.querySelector('.loading-view')) {
+          report('脚本未能启动', '诊断：' + (messages.join(' | ') || '未捕获到脚本错误，模块文件可能未加载') + '<br><br>' + navigator.userAgent);
+        }
+      }, 8000);
+      import('./js/app.js').catch(function (error) {
+        var detail = (error && error.message) || String(error);
+        var fallback = document.createElement('script');
+        fallback.src = './js/app.bundle.js';
+        fallback.onerror = function () {
+          report('应用脚本加载失败', detail + '<br><br>' + navigator.userAgent);
+        };
+        document.body.appendChild(fallback);
+      });
+    })();
+  </script>
+</body>
+</html>
