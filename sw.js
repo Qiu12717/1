@@ -60,6 +60,19 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith((async () => {
+    const isCatalog = url.pathname.endsWith('/data/catalog.json');
+    if (isCatalog) {
+      try {
+        const response = await fetch(request);
+        if (response.ok) {
+          const cache = await caches.open(CACHE);
+          cache.put(request, response.clone());
+        }
+        return response;
+      } catch (error) {
+        return (await caches.match(request)) || Response.error();
+      }
+    }
     const cached = await caches.match(request);
     if (cached) return cached;
     const response = await fetch(request);
