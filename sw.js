@@ -8,18 +8,34 @@ self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(CORE);
-    for (let i = 0; i < DATA.length; i += 20) {
-      await cache.addAll(DATA.slice(i, i + 20));
-    }
+    await cache.addAll(DATA.slice(0, 6));
     await self.skipWaiting();
   })());
 });
+
+async function warmRemaining(cache) {
+  for (let i = 6; i < DATA.length; i += 6) {
+    const batch = DATA.slice(i, i + 6);
+    try {
+      const misses = [];
+      for (const asset of batch) {
+        const hit = await cache.match(asset);
+        if (!hit) misses.push(asset);
+      }
+      if (misses.length) await cache.addAll(misses);
+    } catch (error) {
+      // 单批补齐失败不阻断后续批次，下次访问会继续补
+    }
+  }
+}
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys.filter((key) => key.startsWith('tcm-mobile-') && key !== CACHE).map((key) => caches.delete(key)));
     await self.clients.claim();
+    const cache = await caches.open(CACHE);
+    await warmRemaining(cache);
   })());
 });
 
